@@ -1,0 +1,83 @@
+# First Non-Repeating Character
+
+## Problem Statement
+Given a string `s`, find and return the **first character** that appears only once in the string. If every character repeats (or no unique character exists), return `"_"`.
+
+### Examples
+* **Input:** `"leetcode"` -> **Output:** `"l"`
+* **Input:** `"aabbcc"` -> **Output:** `"_"`
+* **Input:** `"swiss"` -> **Output:** `"w"`
+
+---
+
+## Approach 1: List `.count()` Scan (Initial Approach)
+Counts how many times each character appears using `.count()` and returns the first character with a count of `1`.
+
+```python
+def first_unique_char(s: str) -> str:
+    l = list(s)
+    for i in range(len(s)):
+        if l.count(s[i]) == 1:
+            return s[i]
+    return "_"
+
+
+if __name__ == "__main__":
+    s = input()
+    print(first_unique_char(s))
+```
+
+* **Time Complexity:** O(n^2)
+* **Space Complexity:** O(n)
+
+---
+
+## Approach 2: Frequency Map with `Counter` (Optimal Count Approach)
+Counts character frequencies once in a `Counter` dictionary, then iterates through `s` in order to return the first character with count `1`.
+
+```python
+from collections import Counter
+
+
+def first_unique_char(s: str) -> str:
+    counts = Counter(s)
+    for ch in s:
+        if counts[ch] == 1:
+            return ch
+    return "_"
+
+
+if __name__ == "__main__":
+    s = input()
+    print(first_unique_char(s))
+```
+
+* **Time Complexity:** O(n)
+* **Space Complexity:** O(k), where `k` is the number of unique characters
+
+---
+
+## Approach 3: First-Index Dictionary with `enumerate()` (Index-Tracking Approach)
+Uses `enumerate()` to record the first index of each character, marks duplicates as `-1`, and picks the smallest valid index among unique characters.
+
+```python
+def first_unique_char(s: str) -> str:
+    first_index = {}
+
+    for idx, ch in enumerate(s):
+        if ch not in first_index:
+            first_index[ch] = idx
+        else:
+            first_index[ch] = -1
+
+    unique_indices = [idx for idx in first_index.values() if idx != -1]
+    return s[min(unique_indices)] if unique_indices else "_"
+
+
+if __name__ == "__main__":
+    s = input()
+    print(first_unique_char(s))
+```
+
+* **Time Complexity:** O(n)
+* **Space Complexity:** O(k), where `k` is the number of unique characters
